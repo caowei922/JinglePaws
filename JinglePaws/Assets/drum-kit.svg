@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="670" viewBox="0 0 760 670">
+  <title>JinglePaws — evergreen Christmas drum kit</title>
+  <defs>
+    <linearGradient id="chrome" x1="0" x2="1" y2="1"><stop stop-color="#fafaf1"/><stop offset=".3" stop-color="#b9c7bb"/><stop offset=".52" stop-color="#e8ebdf"/><stop offset=".75" stop-color="#879c91"/><stop offset="1" stop-color="#dce2d3"/></linearGradient>
+    <linearGradient id="gold" x1="0" x2="0" y2="1"><stop stop-color="#ffe5a4"/><stop offset=".27" stop-color="#edbe68"/><stop offset=".56" stop-color="#aa7036"/><stop offset=".7" stop-color="#dfaa5c"/><stop offset="1" stop-color="#f2ce86"/></linearGradient>
+    <linearGradient id="bass" x1="0" x2="1" y2=".7"><stop stop-color="#185646"/><stop offset=".3" stop-color="#328875"/><stop offset=".52" stop-color="#1f6655"/><stop offset=".85" stop-color="#124538"/><stop offset="1" stop-color="#1d5d4d"/></linearGradient>
+    <linearGradient id="shell" x1="0" x2="1" y2=".7"><stop stop-color="#17604d"/><stop offset=".24" stop-color="#43957d"/><stop offset=".48" stop-color="#26715e"/><stop offset=".83" stop-color="#17493c"/><stop offset="1" stop-color="#286958"/></linearGradient>
+    <linearGradient id="head" x1=".15" x2=".8" y2="1"><stop stop-color="#fffbe9"/><stop offset=".46" stop-color="#f5e8ca"/><stop offset="1" stop-color="#dcc9a2"/></linearGradient>
+    <radialGradient id="bell" cx=".36" cy=".3" r=".8"><stop stop-color="#fff2b7"/><stop offset=".43" stop-color="#dba552"/><stop offset=".8" stop-color="#a77139"/><stop offset="1" stop-color="#8c582c"/></radialGradient>
+    <linearGradient id="brass" x1="0" x2=".28" y2="1"><stop stop-color="#f6d996"/><stop offset=".32" stop-color="#e1ad61"/><stop offset=".65" stop-color="#b97e41"/><stop offset="1" stop-color="#eccd8b"/></linearGradient>
+    <radialGradient id="dark"><stop stop-color="#132c28"/><stop offset=".7" stop-color="#2f4b40"/><stop offset="1" stop-color="#577368"/></radialGradient>
+    <pattern id="mesh" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 0H7V7" fill="none" stroke="#fff6dd" stroke-opacity=".22" stroke-width=".65"/></pattern>
+    <filter id="shadow" x="-.2" y="-.3" width="1.4" height="1.7"><feDropShadow dx="1" dy="5" stdDeviation="3.5" flood-color="#332d20" flood-opacity=".19"/></filter>
+    <filter id="smallShadow" x="-.2" y="-.3" width="1.4" height="1.7"><feDropShadow dx="0" dy="2" stdDeviation="1.7" flood-color="#332d20" flood-opacity=".24"/></filter>
+    <g id="snowflake"><path d="M0-6V6M-5.2-3L5.2 3M-5.2 3L5.2-3M-1.7-4.6L0-3L1.7-4.6M-1.7 4.6L0 3L1.7 4.6M-4.2-1.2L-3.4.9L-5.4 1.7M4.2 1.2L3.4-.9L5.4-1.7M-5.4-1.7L-3.4-.9L-4.2 1.2M5.4 1.7L3.4.9L4.2-1.2" fill="none" stroke="#fff5d8" stroke-width="1.1" stroke-linecap="round"/></g>
+    <g id="star"><path d="M0-7Q1-1 7 0Q1 1 0 7Q-1 1-7 0Q-1-1 0-7Z" fill="#fff0bc"/></g>
+    <g id="sprig"><path d="M-12 8Q-3-5 8-11M-9 4L-15-2L-10-1M-5 0L1-6L0-1M0-4L7-4M-2-2L-7 1" fill="none" stroke="#9baf89" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="tinsel"><path d="M0 0Q8 4 16-1T32 1T48 0" fill="none" stroke="#ecbc74" stroke-width="1.5" stroke-linecap="round"/><path d="M7 1L9 6M15-1L15 4M26 1L28 6M38 1L37 6" stroke="#b77b44" stroke-width="1.2" stroke-linecap="round"/></g>
+    <g id="hardware"><path d="M96 460L48 581M66 568L30 587M133 531L87 595M286 493L302 589M455 493L430 592M550 442L615 586M579 558L625 583" fill="none" stroke="#63766e" stroke-width="8" stroke-linecap="round"/><path d="M95 460L47 581M65 568L30 587M132 531L86 595M285 493L301 589M454 493L429 592M549 442L614 586M578 558L624 583" fill="none" stroke="url(#chrome)" stroke-width="5.4" stroke-linecap="round"/><g fill="#4e6056" stroke="#c0c9b8" stroke-width="2"><rect x="35" y="581" width="14" height="9" rx="3" transform="rotate(-14 42 586)"/><rect x="81" y="589" width="16" height="10" rx="3" transform="rotate(-14 89 594)"/><rect x="295" y="583" width="16" height="10" rx="3" transform="rotate(15 303 588)"/><rect x="424" y="585" width="16" height="10" rx="3" transform="rotate(-15 432 590)"/><rect x="612" y="579" width="16" height="10" rx="3" transform="rotate(15 620 584)"/></g><g fill="#fff4ca"><circle cx="126" cy="552" r="4"/><circle cx="470" cy="508" r="4"/><circle cx="566" cy="484" r="4"/></g></g>
+  </defs>
+  <!-- Quiet little winter vignette; no opaque backdrop. -->
+  <g opacity=".88">
+    <g transform="translate(64 155) rotate(-16)"><use xlink:href="#snowflake" transform="scale(1.4)"/></g>
+    <use xlink:href="#snowflake" transform="translate(676 61) scale(1.35) rotate(18)"/>
+    <use xlink:href="#star" transform="translate(47 93) scale(.8)"/>
+    <use xlink:href="#star" transform="translate(693 382) scale(.9) rotate(13)"/>
+    <use xlink:href="#star" transform="translate(42 425) scale(.65)"/>
+    <g fill="#fff7e6" stroke="#bcc9b9" stroke-width=".7"><circle cx="82" cy="72" r="4"/><circle cx="30" cy="254" r="3"/><circle cx="702" cy="117" r="3.5"/><circle cx="644" cy="487" r="3"/><circle cx="31" cy="532" r="4"/><circle cx="172" cy="48" r="2.5"/><circle cx="714" cy="534" r="2"/></g>
+    <use xlink:href="#snowflake" transform="translate(710 453) scale(.75) rotate(22)"/>
+    <use xlink:href="#snowflake" transform="translate(57 373) scale(.7)"/>
+    <!-- Spruce boughs behind the kit. -->
+    <g fill="#327967" stroke="#235e50" stroke-width="2" stroke-linejoin="round">
+      <path d="M70 554Q42 548 10 520L30 527L18 505L42 518L34 495L64 519L55 494L80 522Z"/>
+      <path d="M91 559Q72 538 61 512L78 525L77 500L93 523L101 496L106 528L121 509L118 540Z"/>
+      <path d="M680 557Q719 540 742 515L724 523L735 502L709 518L717 491L693 514L700 489L673 522Z"/>
+      <path d="M658 565Q693 550 704 529L687 535L690 511L674 531L669 509L657 537L644 520L650 548Z"/>
+      <path d="M37 538Q30 524 11 514M44 543Q51 521 52 506M71 547L75 512M684 545L705 511M669 547L672 520M700 538L724 513" fill="none" stroke="#82aa8c" stroke-width="1.1"/>
+    </g>
+    <g fill="#d9574d"><circle cx="48" cy="532" r="4"/><circle cx="64" cy="548" r="3"/><circle cx="676" cy="548" r="3.6"/><circle cx="714" cy="528" r="3.5"/><circle cx="92" cy="551" r="2.6"/></g>
+    <g fill="#f5d598"><circle cx="42" cy="541" r="2.1"/><circle cx="687" cy="535" r="2.4"/><circle cx="716" cy="542" r="1.7"/></g>
+  </g>
+  <use xlink:href="#hardware"/>
+  <!-- Cymbal stands and pedals. -->
+  <g filter="url(#shadow)">
+    <path d="M100 271V457M116 252V431M642 222V405M540 352V478" fill="none" stroke="url(#chrome)" stroke-width="5.5"/>
+    <path d="M177 555H291M217 537L181 551M249 538L287 548M486 560H579M508 543L572 557" fill="none" stroke="url(#chrome)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M192 553H271L269 560H192Z" fill="#26473e" stroke="#112f28" stroke-width="1.8"/>
+    <path d="M510 556H565L563 564H508Z" fill="#345b4d" stroke="#153b31" stroke-width="1.8"/>
+    <ellipse cx="233" cy="534" rx="21" ry="4.5" fill="url(#gold)" stroke="#76502d" stroke-width="1.3"/>
+    <ellipse cx="552" cy="541" rx="20" ry="5" fill="url(#gold)" stroke="#76502d" stroke-width="1.3"/>
+  </g>
+  <!-- Two brass hi-hats. -->
+  <g transform="translate(96 261)">
+    <ellipse cy="-3" rx="75" ry="21" fill="url(#brass)" stroke="#875c32" stroke-width="1.9"/>    <ellipse cy="0" rx="75" ry="22" fill="#d69b54" stroke="#9e6c38" stroke-width="1.8"/>
+    <ellipse cy="-3.8" rx="74.5" ry="21.8" fill="url(#brass)" stroke="#f9dea3" stroke-width="1.25"/>
+    <ellipse cx="-5" cy="-7" rx="58" ry="14" fill="none" stroke="#fce1a6" stroke-opacity=".63" stroke-width=".9"/>
+    <ellipse cy="-3.2" rx="12.5" ry="5" fill="url(#gold)" stroke="#986b3d" stroke-width="1.1"/>
+    <path d="M-60-6Q-25-23 16-22" fill="none" stroke="#fff3c4" stroke-opacity=".69" stroke-width="1.6" stroke-linecap="round"/>
+    <circle r="4" fill="#92785a"/><path d="M0 0V5" stroke="#886c4e" stroke-width="3"/>
+  </g>
+  <g transform="translate(116 242)">
+    <ellipse rx="76" ry="19.5" fill="url(#brass)" stroke="#8a6138" stroke-width="1.8"/>
+    <ellipse cy="-2.5" rx="74" ry="18" fill="none" stroke="#ffe8b2" stroke-opacity=".65" stroke-width="1"/>
+    <ellipse rx="10" ry="4.3" fill="url(#gold)" stroke="#996b3b" stroke-width="1.1"/>
+    <path d="M-53-3Q-21-19 10-17" fill="none" stroke="#fff2cd" stroke-width="1.5" stroke-opacity=".8" stroke-linecap="round"/>
+  </g>
+  <!-- Christmas bell ornaments, resting on the hi-hat bell. -->
+  <g transform="translate(115 224)" filter="url(#smallShadow)">
+    <path d="M-4 8Q-7 1-6-4Q-5-10 0-11Q5-10 6-4Q7 1 4 8Z" fill="#d24a45" stroke="#8e3437" stroke-width="1.2"/>
+    <path d="M-5 6Q0 8 5 6M-1-10Q-6-13-7-18M1-10Q4-16 9-15" fill="none" stroke="#bd8e50" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cy="9.5" r="2.5" fill="#f4d18c" stroke="#936e3d" stroke-width=".9"/>
+  </g>
+  <g transform="translate(130 224) scale(.75)" filter="url(#smallShadow)"><path d="M-4 8Q-7 1-6-4Q-5-10 0-11Q5-10 6-4Q7 1 4 8Z" fill="#edba65" stroke="#a2763e" stroke-width="1.2"/><path d="M-5 6Q0 8 5 6M0-11L0-17" fill="none" stroke="#a97a47" stroke-width="1.6"/><circle cy="9.5" r="2.4" fill="#b4864e"/></g>
+  <!-- Crash and ride, with engraved rings and polished edges. -->
+  <g transform="translate(122 176) rotate(-10)">
+    <ellipse rx="80" ry="25" fill="url(#brass)" stroke="#956738" stroke-width="2"/>
+    <ellipse cy="-1" rx="77" ry="23.5" fill="none" stroke="#ffe4a8" stroke-opacity=".65" stroke-width="1.2"/>
+    <ellipse rx="64" ry="17.5" fill="none" stroke="#a97842" stroke-opacity=".4" stroke-width="1.2"/>
+    <ellipse rx="48" ry="12" fill="none" stroke="#f9d996" stroke-opacity=".67" stroke-width="1.1"/>
+    <ellipse rx="17" ry="8" fill="url(#gold)" stroke="#9d703b" stroke-width="1.2"/>
+    <path d="M-59-7Q-28-23 6-22" fill="none" stroke="#fff3c5" stroke-width="1.7" stroke-opacity=".8" stroke-linecap="round"/>
+    <path d="M-67 2L-72 9M-47-6L-50 2M47-3L52 5M63 2L67 8M-17 6L-16 13M30 8L32 16" stroke="#e0bd7f" stroke-width="2" stroke-linecap="round" opacity=".75"/>
+    <circle r="3.1" fill="#9c7f5c"/>
+  </g>
+  <g transform="translate(654 187) rotate(11)">
+    <ellipse rx="86" ry="26.5" fill="url(#brass)" stroke="#8b6038" stroke-width="2"/>
+    <ellipse cy="-.8" rx="83" ry="24.5" fill="none" stroke="#f5d492" stroke-width="1.1"/>
+    <ellipse rx="73" ry="20.2" fill="none" stroke="#a77740" stroke-opacity=".52" stroke-width="1.2"/>
+    <ellipse rx="56" ry="15" fill="none" stroke="#f8d795" stroke-opacity=".72" stroke-width="1"/>
+    <ellipse rx="18" ry="9" fill="url(#gold)" stroke="#996837" stroke-width="1.2"/>
+    <path d="M-60-9Q-24-22 2-22" fill="none" stroke="#fff3c5" stroke-width="1.7" stroke-opacity=".75" stroke-linecap="round"/>
+    <path d="M-63-2Q-35 15 1 21M-44-10Q-21-20 5-20" fill="none" stroke="#b7834d" stroke-width="1.15" opacity=".63"/>
+    <circle r="3.1" fill="#9b7c5b"/>
+  </g>
+  <!-- Drum shells with hoops, tension rods, lug casings and tiny brass rivets. -->
+  <g stroke-linejoin="round">
+    <g transform="translate(204 223) rotate(-12)">
+      <path d="M-57 0V41Q-38 68 2 66Q43 65 59 38V0Z" fill="url(#shell)" stroke="#123f34" stroke-width="2"/>
+      <path d="M-43 30Q-35 50-15 56" fill="none" stroke="#6eb196" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+      <ellipse rx="57" ry="25" fill="url(#head)" stroke="#7f9b8a" stroke-width="3"/>
+      <ellipse rx="57" ry="25" fill="none" stroke="url(#chrome)" stroke-width="2.5"/>
+      <ellipse cy="43" rx="58" ry="24" fill="none" stroke="url(#chrome)" stroke-width="4"/>
+      <ellipse cy="5" rx="47" ry="17" fill="none" stroke="#c7a46b" stroke-width=".7" opacity=".43"/>
+      <g fill="url(#gold)" stroke="#845f38" stroke-width=".9"><rect x="-55" y="5" width="6" height="10" rx="2"/><rect x="45" y="-15" width="6" height="10" rx="2" transform="rotate(-22)"/><rect x="-8" y="-29" width="6" height="10" rx="2"/><rect x="42" y="24" width="6" height="10" rx="2"/></g>
+      <path d="M-31-4Q-12-12 7-11" fill="none" stroke="#fffdf2" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>
+    </g>
+    <g transform="translate(455 188) rotate(7)">
+      <path d="M-51 0V36Q-37 60 2 59Q37 58 51 34V0Z" fill="url(#shell)" stroke="#123f34" stroke-width="2"/>
+      <ellipse rx="51" ry="22" fill="url(#head)" stroke="#7f9b8a" stroke-width="3"/>
+      <ellipse rx="51" ry="22" fill="none" stroke="url(#chrome)" stroke-width="2.3"/>
+      <ellipse cy="37" rx="51" ry="22" fill="none" stroke="url(#chrome)" stroke-width="3.7"/>
+      <ellipse cy="5" rx="41" ry="14" fill="none" stroke="#c7a46b" stroke-width=".7" opacity=".43"/>
+      <g fill="url(#gold)" stroke="#845f38" stroke-width=".9"><rect x="-50" y="3" width="6" height="9" rx="2"/><rect x="43" y="-12" width="6" height="9" rx="2" transform="rotate(-22)"/><rect x="-5" y="-25" width="6" height="9" rx="2"/><rect x="41" y="18" width="6" height="9" rx="2"/></g>
+      <path d="M-26-3Q-10-10 8-9" fill="none" stroke="#fffdf2" stroke-width="2" stroke-linecap="round" opacity=".77"/>
+    </g>
+    <g transform="translate(579 337) rotate(13)">
+      <path d="M-62 0V51Q-46 80 0 77Q46 77 62 49V0Z" fill="url(#shell)" stroke="#123f34" stroke-width="2"/>
+      <path d="M-45 39Q-37 58-20 64" fill="none" stroke="#6eb196" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+      <ellipse rx="62" ry="26" fill="url(#head)" stroke="#7f9b8a" stroke-width="3"/>
+      <ellipse rx="62" ry="26" fill="none" stroke="url(#chrome)" stroke-width="2.4"/>
+      <ellipse cy="53" rx="62" ry="25" fill="none" stroke="url(#chrome)" stroke-width="4.2"/>
+      <ellipse cy="6" rx="51" ry="17" fill="none" stroke="#c7a46b" stroke-width=".7" opacity=".43"/>
+      <g fill="url(#gold)" stroke="#845f38" stroke-width=".9"><rect x="-60" y="5" width="6" height="10" rx="2"/><rect x="51" y="-15" width="6" height="10" rx="2" transform="rotate(-22)"/><rect x="-7" y="-29" width="6" height="10" rx="2"/><rect x="47" y="26" width="6" height="10" rx="2"/></g>
+      <path d="M-32-4Q-16-13 7-11" fill="none" stroke="#fffdf2" stroke-width="2.2" stroke-linecap="round" opacity=".77"/>
+    </g>
+  </g>
+  <!-- Bass drum, illustrated as a warm evergreen wreath. -->
+  <g transform="translate(374 388) rotate(-5)">
+    <path d="M-116 7V54Q-84 124 0 122Q83 124 115 51V7Z" fill="url(#bass)" stroke="#103e32" stroke-width="2.4"/>
+    <ellipse rx="115" ry="115" fill="#806246" stroke="#3a4d3b" stroke-width="3.6"/>
+    <ellipse rx="111" ry="111" fill="url(#head)" stroke="#ceb48a" stroke-width="2"/>
+    <ellipse rx="104" ry="104" fill="none" stroke="#b39361" stroke-width=".9" stroke-dasharray="2 5" opacity=".73"/>
+    <ellipse rx="99" ry="99" fill="none" stroke="#dcc299" stroke-width="1.5"/>
+    <ellipse rx="115" ry="115" fill="none" stroke="url(#gold)" stroke-width="5.2"/>
+    <ellipse rx="118" ry="118" fill="none" stroke="#a07a48" stroke-opacity=".75" stroke-width="1.2"/>
+    <g fill="url(#gold)" stroke="#9b7546" stroke-width="1"><circle cx="-111" cy="-31" r="4"/><circle cx="-97" cy="-66" r="4"/><circle cx="-67" cy="-98" r="4"/><circle cx="-27" cy="-113" r="4"/><circle cx="26" cy="-114" r="4"/><circle cx="65" cy="-99" r="4"/><circle cx="96" cy="-67" r="4"/><circle cx="111" cy="-30" r="4"/><circle cx="110" cy="32" r="4"/><circle cx="95" cy="69" r="4"/><circle cx="64" cy="100" r="4"/><circle cx="25" cy="114" r="4"/><circle cx="-27" cy="114" r="4"/><circle cx="-67" cy="99" r="4"/><circle cx="-97" cy="67" r="4"/><circle cx="-111" cy="30" r="4"/></g>
+    <path d="M-86-43A96 96 0 0 1 27-94" fill="none" stroke="#fffdf1" stroke-width="2.3" stroke-linecap="round" opacity=".71"/>
+    <ellipse rx="87" ry="87" fill="none" stroke="#347c65" stroke-width="15" stroke-dasharray="1 8.1" stroke-linecap="round" opacity=".79"/>
+    <ellipse rx="81" ry="81" fill="none" stroke="#cf6b57" stroke-width="6.5" stroke-dasharray="1.2 8.7" stroke-linecap="round" opacity=".9"/>
+    <!-- Round seasonal seal, white reindeer silhouette with an evergreen scarf. -->
+    <circle r="62" fill="#1f6654" stroke="#c08e54" stroke-width="2.8"/>
+    <circle r="57.5" fill="none" stroke="#c8b381" stroke-width=".9" opacity=".74"/>
+    <circle r="52" fill="none" stroke="#75a68d" stroke-width=".7" opacity=".52"/>
+    <g fill="none" stroke="#a78e5f" stroke-width=".9" opacity=".63"><path d="M-50 0H-45M45 0H50M0-50V-45M0 45V50"/></g>
+    <g transform="translate(0 1)">
+      <path d="M-13 6Q-23-6-12-15Q-3-17 3-11L10-9L21-15Q26-16 22-9L27-5Q20-5 13-3Q17 10 8 20L-1 16L-7 21L-12 14Q-25 15-28 8Q-20 7-13 6Z" fill="#fff2d4"/>
+      <path d="M-9 9L5 13L2 18L-10 15Z" fill="#df6354"/>
+      <path d="M7 13L10 24L14 24L11 14" fill="#df6354"/>
+      <path d="M13-2L13 3M18-2L18 2M21-6L26-7M-25 12L-29 16M2 7Q5 2 10 4M1 13Q5 8 10 10M-6 8L-10 4" stroke="#b58d60" stroke-width="1.3" stroke-linecap="round"/>
+      <circle cx="15" cy="-4.1" r="1.25" fill="#2c5549"/>
+      <path d="M-13-12Q-21-18-28-15M-13-14Q-17-25-26-26M-14-15Q-8-24-1-23M-22-23L-28-24M-23-20L-29-21M-22-17L-28-17M-8-22L-4-24M-9-19L-4-21" fill="none" stroke="#5f8c7b" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M-25-26Q-24-29-22-26M-22-23Q-21-26-19-23M-19-19Q-18-22-16-19M-6-24Q-5-27-3-24M-7-21Q-6-24-4-21M-7-17Q-6-20-4-17M22-6L31-7M22-2L29-2" fill="none" stroke="#fff5dc" stroke-width="1.1" stroke-linecap="round"/>
+    </g>
+    <path d="M0-51V-49M0 49V51M-51 0H-49M49 0H51" stroke="#f0d89e" stroke-width="2" stroke-linecap="round"/>
+    <!-- Wreath: boughs, red berries, tiny lanterns, and a gilded ribbon. -->
+    <g fill="#327a60" stroke="#144c3b" stroke-width="1.2" stroke-linejoin="round">
+      <path d="M-68 41L-84 38L-80 27L-91 20L-80 12L-85-3L-71-1L-71-12L-60-5L-64 12L-54 26Z"/>
+      <path d="M-58 30L-56 17L-45 19L-42 6L-31 11L-20 2L-12 12L-1 5L5 19L15 13L21 27L36 25L42 37L52 36L51 46L37 50L20 43L4 50L-14 43L-30 48L-44 38Z"/>
+      <path d="M43 50L62 47L63 38L77 36L72 27L86 20L77 12L84 3L73 1L73-9L61-4L63 11L52 24Z"/>
+    </g>
+    <g fill="none" stroke="#65a184" stroke-width="1.5" stroke-linecap="round" opacity=".86">
+      <path d="M-82 19L-72 17M-82 8L-76 5M-72 32L-64 29M-59 8L-52 12M-47 19L-38 18M-29 18L-21 15M-15 16L-7 18M2 16L10 17M21 30L30 32M38 33L48 34M64 8L70 11M66 28L77 26M70 38L76 38"/>
+    </g>
+    <g fill="#d3544d" stroke="#953d3d" stroke-width=".8"><circle cx="-77" cy="24" r="4.2"/><circle cx="-72" cy="28" r="3.6"/><circle cx="-46" cy="30" r="3.7"/><circle cx="-40" cy="35" r="3.2"/><circle cx="-4" cy="29" r="4"/><circle cx="2" cy="26" r="3"/><circle cx="33" cy="32" r="3.8"/><circle cx="39" cy="35" r="3.1"/><circle cx="74" cy="15" r="3.7"/><circle cx="69" cy="17" r="3"/><circle cx="70" cy="33" r="3.4"/></g>
+    <g fill="#f9d68f"><circle cx="-74" cy="24" r="1.5"/><circle cx="-43" cy="32" r="1.5"/><circle cx="0" cy="28" r="1.6"/><circle cx="36" cy="34" r="1.5"/><circle cx="72" cy="16" r="1.5"/></g>
+    <g stroke="#9d7543" stroke-width="1"><path d="M-69 1L-65 5L-69 9L-65 13M-11 32L-8 36L-11 40L-8 44M62-2L65 2L62 6L65 10" fill="none"/></g>
+    <g fill="#edbd6c" stroke="#a06a38" stroke-width=".8"><circle cx="-30" cy="-27" r="3.7"/><circle cx="1" cy="-44" r="3.7"/><circle cx="29" cy="-21" r="3.7"/><circle cx="-34" cy="40" r="3.5"/><circle cx="36" cy="40" r="3.5"/><circle cx="65" cy="18" r="3.4"/></g>
+    <!-- Paper-chain loop with a hand-lettered star: the visual focal point. -->
+    <g transform="translate(0 19)">
+      <path d="M-54-9L-39-10L-35 19L-48 20ZM-38-11L-23-10L-20 21L-35 20ZM-22-9L-7-6L-5 22L-20 22ZM-5-5L11-4L12 24L-4 23ZM12-4L27-2L26 25L12 25ZM28-2L42 1L39 27L26 25ZM43 2L57 6L51 30L39 27Z" fill="#d96154" stroke="#9e3d3c" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M-50-5L-37-6M-19-4L-7-2M10 0L24 1M40 7L54 11" fill="none" stroke="#f1ad83" stroke-width="1.1" opacity=".67"/>
+      <path d="M-32-20L-24-6L-7-7L-20 2L-14 17L-29 8L-44 16L-37 1L-48-9L-30-7Z" fill="#fae4ab" stroke="#a67943" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M-29-10L-26-3L-19-4L-25 1L-22 8L-29 3L-36 8L-32 1L-37-4L-30-3Z" fill="#dc9b4e"/>
+      <g fill="#bf8d55" opacity=".84"><circle cx="-9" cy="9" r="1.1"/><circle cx="19" cy="15" r="1.1"/><circle cx="34" cy="17" r="1.1"/><circle cx="46" cy="17" r="1.1"/></g>
+      <path d="M-36-7L-29-10L-35-12M-14 8L-10 8L-13 4M24 17L29 16L26 12" fill="none" stroke="#f6cda0" stroke-width="1" stroke-linecap="round"/>
+    </g>
+    <use xlink:href="#star" transform="translate(29 -35) scale(1.5) rotate(13)"/>
+    <!-- A tiny corner tag, designed to be readable at native scale. -->
+    <g transform="translate(0 -73) rotate(-1)">
+      <path d="M-29-8H29Q32-8 32-5V5Q32 8 29 8H-29Q-32 8-32 5V-5Q-32-8-29-8Z" fill="#b85149" stroke="#8e3d3a" stroke-width="1.1"/>
+      <text x="0" y="3.6" text-anchor="middle" font-family="Georgia, serif" font-size="9.5" font-weight="bold" letter-spacing="1.3" fill="#fff0cd">NOËL</text>
+    </g>
+  </g>
+  <!-- Bass pedal and warm cables at the base. -->
+  <g filter="url(#shadow)">
+    <path d="M374 482L348 533L365 565L389 526" fill="none" stroke="#9c7045" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M347 550Q344 582 365 590Q388 597 396 570" fill="none" stroke="#64786d" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M349 549Q346 579 365 587Q383 591 392 571" fill="none" stroke="url(#chrome)" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M352 577Q363 592 383 584L386 576Q371 584 360 575Z" fill="url(#gold)" stroke="#775334" stroke-width="1.3"/>
+    <path d="M353 569Q364 579 380 577" fill="none" stroke="#efd39e" stroke-width="1.3"/>
+    <circle cx="354" cy="565" r="3.2" fill="#d8b574" stroke="#7f6340" stroke-width="1"/>
+    <path d="M337 554L332 550M344 551L342 546" stroke="#e3e9df" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <!-- Spare little seasonal details around the kit. -->
+  <g transform="translate(149 324) rotate(12)" filter="url(#smallShadow)">
+    <path d="M-15 0H15V14Q0 26-15 14Z" fill="#d25a50" stroke="#8b3939" stroke-width="1.4"/>
+    <path d="M-15 2Q-4 5 0 2Q5 5 15 2M-15 9Q-4 11 0 9Q5 11 15 9" fill="none" stroke="#f2c883" stroke-width="1.8"/>
+    <path d="M-9-12L-7 1M8-12L7 1" fill="none" stroke="#855b39" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M-9-12L-13-13M8-12L12-13" fill="none" stroke="#fff6d9" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(651 374) rotate(-9)" filter="url(#smallShadow)">
+    <path d="M-17 0H17V13Q1 26-17 13Z" fill="#d15a50" stroke="#8b3939" stroke-width="1.4"/>
+    <path d="M-17 1Q-6 6 0 1Q6 6 17 1M-17 9Q-6 12 0 9Q6 12 17 9" fill="none" stroke="#f2c883" stroke-width="1.6"/>
+    <path d="M-12-11L-9-2M-1-12L-1-2M11-11L8-2" fill="none" stroke="#865c38" stroke-width="2" stroke-linecap="round"/>
+    <path d="M-11-10L-12-14M-1-11L0-14M11-10L13-13" stroke="#fff6d9" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <g fill="#e7c88a"><path d="M274 150L279 144M284 155L290 153M624 401L631 397M265 480L270 475M476 589L482 585" fill="none" stroke="#d1a66c" stroke-width="1.5" stroke-linecap="round"/></g>
+</svg>

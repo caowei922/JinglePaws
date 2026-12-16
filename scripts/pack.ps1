@@ -1,0 +1,34 @@
+﻿param([switch]$SkipBuild)
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
+$project = Join-Path $root 'JinglePaws\JinglePaws.csproj'
+$dist = Join-Path $root 'dist'
+$release = Join-Path $root 'artifacts\publish'
+$package = Join-Path $dist 'JinglePaws-win-x64.zip'
+if (-not $SkipBuild) {
+    if (-not (Test-Path -LiteralPath $project -PathType Leaf)) { throw '找不到 JinglePaws.csproj' }
+    $publishArgs = @('publish', $project, '-c', 'Release', '-r', 'win-x64', '--self-contained', 'true', '-p:PublishSingleFile=true', '-p:IncludeNativeLibrariesForSelfExtract=true', '-p:EnableCompressionInSingleFile=true', '-p:DebugType=None', '-p:DebugSymbols=false', '-p:PublishReadyToRun=true', '-o', $release, '--nologo')
+    & dotnet @publishArgs
+    if ($LASTEXITCODE -ne 0) { throw 'dotnet publish 失败。' }
+}
+if (-not (Test-Path -LiteralPath $release -PathType Container)) { throw '缺少发布目录。' }
+$exe = Join-Path $release 'JinglePaws.exe'
+if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw '未找到单文件程序 JinglePaws.exe。' }
+if (-not (Test-Path -LiteralPath $dist)) { New-Item -ItemType Directory -Path $dist | Out-Null }
+if (Test-Path -LiteralPath $package) { Remove-Item -LiteralPath $package -Force }
+# Include only the portable executable and short notices, never local test artifacts or development config.
+$readme = Join-Path $release 'README.txt'
+@'
+JinglePaws v1.0.0 | Windows x64 portable edition
+MIT License. Source: https://github.com/caowei922/JinglePaws
+Double-click JinglePaws.exe. No .NET install is needed.
+Controls: A S D F (left hand) / H J K L (right hand); Shift accents.
+Space auto play, P groove, M sound, K key hints, O pin, F1 help, Esc free play.
+Drag to move. Right-click the taskbar icon to restore or exit.
+The first launch can take a few seconds. Offline synthesized drums, sound on by default.
+'@ | Set-Content -LiteralPath $readme -Encoding utf8
+Compress-Archive -LiteralPath $exe, $readme, (Join-Path $root 'LICENSE') -DestinationPath $package -CompressionLevel Optimal
+$hash = (Get-FileHash -LiteralPath $package -Algorithm SHA256).Hash.ToLowerInvariant()
+Set-Content -LiteralPath "$package.sha256" -Encoding ascii -Value "$hash  JinglePaws-win-x64.zip"
+Get-Item -LiteralPath $package, "$package.sha256", $exe | Select-Object FullName, Length
+Write-Output "SHA-256: $hash"

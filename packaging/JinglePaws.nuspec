@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/winget/2018/11/AppManifest.xsd">
+  <!-- 上游提交用模板；正式上架 WinGet 前需经 wingetcreate 校验与审核。 -->
+  <Item Type="PackageVersion" Version="1.0.0" />
+  <PackageIdentifier>JinglePaws.JinglePaws</PackageIdentifier>
+  <PackageVersion>1.0.0</PackageVersion>
+  <DefaultLocale>zh-CN</DefaultLocale>
+  <Publisher>JinglePaws contributors</Publisher>
+  <PublisherUrl>https://github.com/caowei922/JinglePaws</PublisherUrl>
+  <PublisherSupportUrl>https://github.com/caowei922/JinglePaws/issues</PublisherSupportUrl>
+  <PackageName>JinglePaws 圣诞鼓手</PackageName>
+  <License>MIT</License>
+  <LicenseUrl>https://github.com/caowei922/JinglePaws/blob/main/LICENSE</LicenseUrl>
+  <ShortDescription>会打架子鼓、会发声的圣诞小猫桌面宠物</ShortDescription>
+  <Description>透明置顶的 Windows 桌面宠物，八个鼓件独立合成音色，可用键盘、鼠标或三套自动鼓谱演奏。</Description>
+  <Moniker>jinglepaws</Moniker>
+  <Tags>desktop-pet christmas music drum</Tags>
+  <InstallerType>zip</InstallerType>
+  <NestedInstallerType>portable</NestedInstallerType>
+  <Commands>JinglePaws.exe</Commands>
+  <PackageLocale>zh-CN</PackageLocale>
+  <Installers>
+    <Installer>
+      <Architecture>x64</Architecture>
+      <InstallerUrl>https://github.com/caowei922/JinglePaws/releases/download/v1.0.0/JinglePaws-win-x64.zip</InstallerUrl>
+      <InstallerSha256>ab56583b512ec7f791f3979fe80bb3fe88661908cedd5c490c916059651047d5</InstallerSha256>
+      <NestedInstallerFiles>
+        <NestedInstallerFile><RelativeFilePath>JinglePaws.exe</RelativeFilePath></NestedInstallerFile>
+      </NestedInstallerFiles>
+    </Installer>
+  </Installers>
+</PackageManifest>

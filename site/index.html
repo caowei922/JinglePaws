@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JinglePaws · 圣诞鼓手</title>
+<meta name="description" content="一只会在你的桌面上打架子鼓的圣诞小猫。八个真实合成音色，八个键盘键位，零配置离线演奏。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav wrap">
+  <a class="logo" href="#top" aria-label="JinglePaws 首页"><span class="logo-mark" aria-hidden="true">✦</span> JinglePaws</a>
+  <nav aria-label="主导航"><a href="#play">试玩鼓组</a><a href="#install">安装小猫</a><a href="#controls">键位与鼓谱</a><a href="https://github.com/caowei922/JinglePaws" target="_blank" rel="noopener">GitHub ↗</a></nav>
+  <a class="small-button" href="#install">领取圣诞小猫 <span aria-hidden="true">↓</span></a>
+</header>
+<main id="top">
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span></span> A LITTLE CHRISTMAS ON YOUR DESKTOP</p>
+      <h1 id="hero-title">把圣诞的节拍，<br><em>敲进日常。</em></h1>
+      <p class="lead">一只围着松绿围巾的小橘猫，守着一套圣诞鼓组。<br>敲下键盘，它就为你打一段。<strong>声音、快乐，一起落在桌面上。</strong></p>
+      <div class="hero-actions"><a class="button primary" href="https://github.com/caowei922/JinglePaws/releases/latest/download/JinglePaws-win-x64.zip">↓ 下载 Windows 桌面版</a><a class="text-link" href="#play">先听一声 <span aria-hidden="true">↘</span></a></div>
+      <div class="micro-proof"><span>Windows 10 / 11 · x64</span><span>真实鼓声</span><span>开源 MIT</span></div>
+      <div class="ornament-rule" aria-hidden="true"><span></span><b>✦</b><span></span></div>
+      <p class="edition">Vol. 01 <span>·</span> THE CHRISTMAS KIT</p>
+    </div>
+    <div class="hero-art">
+      <div class="art-label label-top" aria-hidden="true"><b>圣诞限定</b><span>HOLIDAY EDITION</span></div>
+      <div class="art-label label-side" aria-hidden="true"><b>01</b><span>冬日奇想</span></div>
+      <div class="seal" aria-hidden="true"><span>MADE FOR</span><b>Merry<br>moments</b><span>♡</span></div>
+      <img class="hero-kitten" src="assets/hero.png" width="752" height="730" alt="戴着红色圣诞帽和松绿围巾的小橘猫，举着两根鼓槌坐在挂着花环的松绿色架子鼓前">
+      <p class="art-caption"><span>❄</span> 有些快乐，就藏在鼓点里。<span>❄</span></p>
+    </div>
+  </section>
+
+  <section class="play-section wrap" id="play" aria-labelledby="play-title">
+    <div class="section-head"><div><p class="eyebrow"><span></span> WARM UP YOUR FINGERS</p><h2 id="play-title">先敲一段，<em>热身一下。</em></h2></div><p>不用先下载，就在这里和它合奏。<br>按下键盘，或直接点击鼓垫。记得打开声音。</p></div>
+    <div class="drum-deck">
+      <div class="deck-head"><span class="deck-status"><i></i><span id="deck-status">鼓组准备中…</span></span><span class="deck-name">JINGLEPAWS · LIVE ROOM</span><button type="button" id="deck-mute" class="ghost-button" aria-pressed="false">♪ 声音开启</button></div>
+      <div class="drum-keys" id="drum-keys" aria-label="八个鼓件"></div>
+      <div class="deck-bottom"><span id="deck-hint">左手 A–F 负责鼓，右手 H–L 负责镲。按住 Shift 重击，按住鼓垫可连打。</span><div class="deck-actions"><button type="button" class="groove-button active" data-groove="0">叮当爪</button><button type="button" class="groove-button" data-groove="1">小鼓手</button><button type="button" class="groove-button" data-groove="2">雪橇铃</button><button type="button" class="solid-button" id="auto-demo" aria-pressed="false">▶ 自动打一段</button></div></div>
+    </div>
+    <p class="deck-foot">和桌面小猫是同一个鼓组 · 实际桌面版为透明置顶窗口，不会遮住整块桌面。</p>
+  </section>
+
+  <section class="features wrap" aria-label="产品特色">
+    <div class="feature"><span class="feature-index">01</span><div><h3>一只有声音的小猫</h3><p>八个鼓件，八种独立音色。底鼓低沉，镲片清亮，军鼓有颗粒感。不用导入音频，离线就能听。</p></div><span class="feature-icon" aria-hidden="true">♫</span></div>
+    <div class="feature"><span class="feature-index">02</span><div><h3>你的桌面，就是舞台</h3><p>透明背景、无边框置顶。拖动它去任何角落；键盘一响，鼓槌就落下，不打断你正在做的事。</p></div><span class="feature-icon" aria-hidden="true">✧</span></div>
+    <div class="feature"><span class="feature-index">03</span><div><h3>慢慢来，或者一起嗨</h3><p>自由敲击，或让它自己演奏三套节日鼓谱。也可以把一只小猫，送给同样喜欢圣诞的朋友。</p></div><span class="feature-icon" aria-hidden="true">✦</span></div>
+  </section>
+
+  <section class="install-section wrap" id="install" aria-labelledby="install-title">
+    <div class="install-copy"><p class="eyebrow"><span></span> BRING IT HOME</p><h2 id="install-title">把这只小猫，<em>领回家。</em></h2><p>选择你习惯的方式，安装只需一小会儿。<br>不需要安装 SDK，也不需要注册账号。</p><div class="steps"><div><span>01</span><p><b>下载并解压</b><small>下载 Windows x64 版本，将压缩包解压到任意文件夹。</small></p></div><div><span>02</span><p><b>双击运行</b><small>打开 JinglePaws.exe，让它待在桌面角落。它会出现在任务栏。</small></p></div><div><span>03</span><p><b>按下 A，开一场演奏会</b><small>键盘 A–L 打鼓，鼠标点鼓件也可以。想收工？从托盘菜单退出。</small></p></div></div><div class="install-links"><a class="button primary" href="https://github.com/caowei922/JinglePaws/releases/latest/download/JinglePaws-win-x64.zip">下载 JinglePaws <span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/caowei922/JinglePaws#readme" target="_blank" rel="noopener">查看安装说明 <span>↗</span></a></div></div>
+    <aside class="buddy-card"><div class="card-top"><span class="tiny-seal">✦</span><span>FOR YOUR WORKBUDDY</span><small>01</small></div><h3>一句指令，让 WorkBuddy 帮你装。</h3><p>复制给 WorkBuddy，告诉它你的安装位置。它会读取开源项目里的安装说明，下载、校验并启动。</p><div class="prompt-box"><code id="buddy-command">请安装圣诞架子鼓小猫 JinglePaws：从 https://github.com/caowei922/JinglePaws 获取项目及安装说明，按 README 的 WorkBuddy 流程安装 Windows x64 版本并启动。保留声音，解压到桌面或当前项目目录，不要改动其他文件。</code><button type="button" id="copy-command">复制指令 <span aria-hidden="true">⧉</span></button></div><p class="card-note"><span>✓</span> 也可直接下载官方发行包，或从源码运行。</p></aside>
+  </section>
+
+  <section class="controls-section wrap" id="controls" aria-labelledby="controls-title">
+    <div class="section-head"><div><p class="eyebrow"><span></span> YOUR TINY CONDUCTOR</p><h2 id="controls-title">一双手，<em>就是一整个乐队。</em></h2></div><p>键位跟着鼓组走，而不是随便排列。<br>左手敲鼓，右手打镲，上手就能合奏。</p></div>
+    <div class="keyboard-layout"><div class="key-hand"><h3><span>LEFT HAND</span> 左手 · 让鼓面震动</h3><div class="key-list" id="left-keys"></div></div><div class="key-hand"><h3><span>RIGHT HAND</span> 右手 · 让金属闪光</h3><div class="key-list" id="right-keys"></div></div></div>
+    <div class="shortcuts"><span><kbd>Space</kbd> 自动演奏</span><span><kbd>M</kbd> 静音 / 开声</span><span><kbd>K</kbd> 鼓垫键位</span><span><kbd>P</kbd> 换鼓谱</span><span><kbd>方向键</kbd> 移动</span><span><kbd>Esc</kbd> 返回自由演奏</span></div>
+  </section>
+</main>
+<footer class="wrap"><a class="logo" href="#top"><span class="logo-mark">✦</span> JinglePaws</a><p>一只小猫，一套鼓，一点圣诞的响声。</p><span>MERRY DRUMMING <b>✦</b> OPEN SOURCE · MIT</span></footer>
+<script src="app.js"></script>
+</body>
+</html>
