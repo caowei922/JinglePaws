@@ -7,3 +7,7 @@ dist/
 
 site/assets/
 docs/jinglepaws-preview.png
+
+# Pages 只发布 docs/，样式与脚本各留一份副本
+site/style.css
+site/app.js
