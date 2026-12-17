@@ -68,8 +68,48 @@ internal static class TestSuite
 
             // Audio: exercise the real Windows wave output path rather than a mocked status.
             var synth = new DrumSynth(a => a());
+            // Replacement samples: a tiny 22.05 kHz WAV written to a temp folder must be picked up.
+            var sampleDir = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "JinglePawsSamplesTest");
+            System.IO.Directory.CreateDirectory(sampleDir);
+            foreach (var f in System.IO.Directory.GetFiles(sampleDir, "*.wav")) System.IO.File.Delete(f);
+            {
+                var samples = new short[2205];
+                for (var i = 0; i < samples.Length; i++) samples[i] = (short)(Math.Sin(i * 0.2) * 8000);
+                using (var stream = new System.IO.FileStream(System.IO.Path.Combine(sampleDir, "01-hihat.wav"), System.IO.FileMode.Create))
+                using (var writer = new System.IO.BinaryWriter(stream))
+                {
+                    writer.Write(new[] { 'R', 'I', 'F', 'F' }); writer.Write(36 + samples.Length * 2); writer.Write(new[] { 'W', 'A', 'V', 'E' });
+                    writer.Write(new[] { 'f', 'm', 't', ' ' }); writer.Write(16); writer.Write((short)1); writer.Write((short)1);
+                    writer.Write(22050); writer.Write(22050 * 2); writer.Write((short)2); writer.Write((short)16);
+                    writer.Write(new[] { 'd', 'a', 't', 'a' }); writer.Write(samples.Length * 2);
+                    foreach (var s in samples) writer.Write(s);
+                }
+            }
+            var loadedSamples = synth.LoadSamples(sampleDir);
+            Check(loadedSamples == 1 && synth.SampleVoices == 1, "custom WAV sample replaces its drum");
+            // Alias + stereo + 44.1 kHz coverage: "hh.wav" must still map to the hi-hat, and a stereo file must downmix.
+            var aliasDir = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "JinglePawsAliasTest");
+            System.IO.Directory.CreateDirectory(aliasDir);
+            foreach (var f in System.IO.Directory.GetFiles(aliasDir, "*.wav")) System.IO.File.Delete(f);
+            {
+                var frames = 4410;
+                using (var stream = new System.IO.FileStream(System.IO.Path.Combine(aliasDir, "hh.wav"), System.IO.FileMode.Create))
+                using (var writer = new System.IO.BinaryWriter(stream))
+                {
+                    writer.Write(new[] { 'R', 'I', 'F', 'F' }); writer.Write(36 + frames * 4); writer.Write(new[] { 'W', 'A', 'V', 'E' });
+                    writer.Write(new[] { 'f', 'm', 't', ' ' }); writer.Write(16); writer.Write((short)1); writer.Write((short)2);
+                    writer.Write(44100); writer.Write(44100 * 4); writer.Write((short)4); writer.Write((short)16);
+                    writer.Write(new[] { 'd', 'a', 't', 'a' }); writer.Write(frames * 4);
+                    for (var i = 0; i < frames; i++) { writer.Write((short)(Math.Sin(i * 0.1) * 9000)); writer.Write((short)(Math.Sin(i * 0.1) * 9000)); }
+                }
+            }
+            var aliasSynth = new DrumSynth(a => a());
+            var aliasLoaded = aliasSynth.LoadSamples(aliasDir);
+            Check(aliasLoaded == 1 && aliasSynth.SampleVoices == 1, "alias filename and stereo WAV are accepted");
+            aliasSynth.Dispose();
+            try { System.IO.Directory.Delete(aliasDir, true); } catch { }
             synth.Start();
-            Console.WriteLine("Audio: " + synth.Status + (synth.Detail.Length > 0 ? " | " + synth.Detail : ""));
+            Console.WriteLine("Audio: " + synth.Status + (synth.Detail.Length > 0 ? " | " + synth.Detail : "") + (loadedSamples > 0 ? $" | custom samples: {synth.SampleNames} (from {synth.SampleSource})" : ""));
             if (synth.IsAvailable)
             {
                 for (var d = 0; d < 8; d++) synth.Trigger(d, 1);
@@ -90,6 +130,7 @@ internal static class TestSuite
                 }
             }
             synth.Dispose();
+            try { System.IO.Directory.Delete(sampleDir, true); } catch { }
 
             foreach (var f in failures) Console.Error.WriteLine("FAIL: " + f);
             Console.WriteLine($"Input/art tests: {(failures.Count == 0 ? "PASS" : "FAIL")}");

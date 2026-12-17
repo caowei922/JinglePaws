@@ -23,7 +23,7 @@
     <Installer>
       <Architecture>x64</Architecture>
       <InstallerUrl>https://github.com/caowei922/JinglePaws/releases/download/v1.0.0/JinglePaws-win-x64.zip</InstallerUrl>
-      <InstallerSha256>ab56583b512ec7f791f3979fe80bb3fe88661908cedd5c490c916059651047d5</InstallerSha256>
+      <InstallerSha256>c9f8f154ef2686e0265faef6dc6304c194400de351cdca8d3dd7ade1423a8e59</InstallerSha256>
       <NestedInstallerFiles>
         <NestedInstallerFile><RelativeFilePath>JinglePaws.exe</RelativeFilePath></NestedInstallerFile>
       </NestedInstallerFiles>

@@ -16,6 +16,29 @@
 
 音频输出有两条路径：优先直接写入 Windows 波形设备（`winmm`，节奏最准）；如果系统拒绝直接输出（受限或虚拟化主机），会自动改用系统默认播放设备播放合成结果，此时小猫照样会出声。
 
+## 用自己的音频替换鼓声
+
+项目里**没有存放现成的音频文件**——八种鼓声都是 `JinglePaws/DrumSynth.cs` 里的数学公式实时算出来的。想换成自己的采样，只需放几个 WAV 文件，不用改代码、不用重新编译：
+
+1. 找到 `JinglePaws.exe` 所在的文件夹，在它旁边新建（或打开已有的）`sounds` 子文件夹。
+2. 把鼓声 WAV 按下面的文件名放进去，每个鼓件一个文件；**只放你想替换的那几个也行**，没放的鼓件继续用合成音。第一次替换前没有现成的模板文件——直接拿你自己的 WAV 命名放进去即可。
+
+| 文件名 | 鼓件 | 键位 | 也接受 |
+|---|---|---|---|
+| `01-hihat.wav` | 踩镲 HH | `A` | `hh.wav`、`踩镲.wav` |
+| `02-snare.wav` | 军鼓 SD | `S` | `sd.wav`、`军鼓.wav` |
+| `03-kick.wav` | 底鼓 KD | `D` | `kd.wav`、`底鼓.wav` |
+| `04-high-tom.wav` | 嗵鼓 1 HT | `F` | `ht.wav`、`嗵鼓 1.wav` |
+| `05-crash.wav` | 吊镲 CR | `H` | `cr.wav`、`吊镲.wav` |
+| `06-mid-tom.wav` | 嗵鼓 2 MT | `J` | `mt.wav`、`嗵鼓 2.wav` |
+| `07-floor-tom.wav` | 落地嗵 FT | `K` | `ft.wav`、`落地嗵.wav` |
+| `08-ride.wav` | 叮叮镲 RD | `L` | `rd.wav`、`叮叮镲.wav` |
+
+- 格式：未压缩的 WAV（PCM 8/16/24/32 位，或 32 位浮点），单声道/立体声都行，44100 Hz 或 48000 Hz 等任意采样率会自动按原音高播放。MP3、OGG、M4A 请先转成 WAV（例如用 Audacity、ffmpeg：`ffmpeg -i kick.mp3 -c:a pcm_s16le 03-kick.wav`）。
+- 建议裁掉开头静音、保留自然衰减，单个鼓声 0.2–1 秒足够；响度以文件本身为准（重击会按比例更响）。
+- 改完后**退出并重新启动 JinglePaws** 生效；按 `F1` 的帮助文字会显示「已启用 N 个自定义音频」。想换回合成音，把 `sounds` 里的 WAV 删掉（或整个文件夹改名）再启动即可。`scripts/install.ps1` 更新时不会删除你放在 `sounds` 里的文件。
+- 网页展示页（`site/` 或 `docs/`）同样支持：把同样的 WAV 放进 `site/sounds/` 或 `docs/sounds/`，刷新页面后点一下鼓垫，控制栏会出现「♪ 自定义音频」按钮，可在自定义音频和合成鼓声之间切换。
+
 ## 直接运行（无需 SDK）
 
 1. 下载并解压 [`JinglePaws-win-x64.zip`](https://github.com/caowei922/JinglePaws/releases/latest/download/JinglePaws-win-x64.zip) 到新文件夹。
@@ -80,7 +103,7 @@ dotnet run --project .\JinglePaws\JinglePaws.csproj
 
 - `JinglePaws/MainWindow.cs`：透明置顶窗口、输入与鼓垫、托盘、响应式界面。
 - `JinglePaws/KittenArt.cs`：矢量小猫、鼓槌动作、敲击表情与效果。
-- `JinglePaws/DrumSynth.cs`：基于 Windows `winmm` 的合成器（16 路混音、8 种音色）。
+- `JinglePaws/DrumSynth.cs`：基于 Windows `winmm` 的合成器（16 路混音、8 种音色）；同时负责读取 `sounds` 文件夹里的自定义 WAV 并混入。
 - `JinglePaws/KitRules.cs`：唯一的手动键位规则与自动演奏节奏。
 - `JinglePaws/Assets/`：可编辑 SVG 鼓组、透明 PNG 和 ICO。小猫由代码绘制，鼓组由 SVG 渲染，与角色动作叠加。
 - `site/`：无需构建的交互式展示页，带键盘/鼠标输入与 Web Audio 鼓组；所有资源相对路径可本地打开。

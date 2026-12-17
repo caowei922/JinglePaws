@@ -8,7 +8,9 @@ using System.Threading;
 namespace JinglePaws;
 
 /// <summary>
-/// Short synthesized percussion voices. No audio files, decoders or network needed.
+/// Short percussion voices. Each drum is synthesized in code by default; drop 16-bit
+/// WAV files named after the drums into a "sounds" folder next to JinglePaws.exe to
+/// replace any of them (see <see cref="LoadSamples"/>). No network or extra codecs needed.
 ///
 /// Two output paths are supported. The fast path writes straight to a waveOut device and
 /// gives sample-accurate timing. When a machine refuses direct output (locked-down or
@@ -31,11 +33,18 @@ public sealed class DrumSynth : IDisposable
     private int _fallbackCounter;
     private string? _fallbackFolder;
     private bool _disposed;
+    // Sample data never changes after Start(), so the audio thread reads it without locking.
+    private float[][] _samples = new float[8][];
+    private double[] _sampleGain = new double[8];
+    private int _sampleVoices;
+    private string _sampleSource = "";
+    private string _sampleNames = "";
 
     private sealed class Voice
     {
         public int Drum; public double Phase, Phase2, Phase3, Velocity;
         public int Age, Duration; public double Noise;
+        public float[]? Clip; public double ClipGain;
     }
 
     public bool IsAvailable { get; private set; }
@@ -43,6 +52,157 @@ public sealed class DrumSynth : IDisposable
     public string Status { get; private set; } = "正在准备鼓组";
     /// <summary>Which output path is in use, or why audio could not start.</summary>
     public string Detail { get; private set; } = "";
+    /// <summary>How many of the eight drums are currently using a WAV file instead of synthesis.</summary>
+    public int SampleVoices => _sampleVoices;
+    /// <summary>Where the replacement WAV files were read from, or "" when all drums are synthesized.</summary>
+    public string SampleSource => _sampleSource;
+    /// <summary>File names of the loaded replacement WAVs, e.g. "01-hihat.wav, 03-kick.wav".</summary>
+    public string SampleNames => _sampleNames;
+
+    /// <summary>Looks for a "sounds" folder beside the executable (and one level up for a
+    /// source checkout) and loads any WAV files found. Call once before <see cref="Start"/>.</summary>
+    public static string DefaultSampleFolder() => DefaultSampleFolder(out _);
+
+    /// <summary>Same as <see cref="DefaultSampleFolder()"/> but also reports whether that folder
+    /// already existed, so a first run can create it without second-guessing the lookup.</summary>
+    public static string DefaultSampleFolder(out bool exists)
+    {
+        exists = false;
+        var candidates = new List<string>();
+        try
+        {
+            var exe = System.Diagnostics.Process.GetCurrentProcess().MainModule?.FileName;
+            if (!string.IsNullOrEmpty(exe))
+            {
+                var dir = Path.GetDirectoryName(exe);
+                if (dir is not null)
+                {
+                    candidates.Add(Path.Combine(dir, "sounds"));
+                    candidates.Add(Path.Combine(dir, "..", "sounds"));
+                }
+            }
+        }
+        catch { /* process inspection is optional */ }
+        // Last resort: a single-file bundle extracts itself to a temp folder, so fall back to app data.
+        var appData = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "JinglePaws", "sounds");
+        candidates.Add(appData);
+        foreach (var path in candidates)
+        {
+            var full = Path.GetFullPath(path);
+            if (Directory.Exists(full)) { exists = true; return full; }
+        }
+        // Nothing exists yet: prefer the folder beside the real executable, else app data.
+        return Path.GetFullPath(candidates.Count > 0 ? candidates[0] : appData);
+    }
+
+    /// <summary>
+    /// Replaces any drum whose WAV file is found in <paramref name="folder"/>. Files are
+    /// matched by the English names in <see cref="KitRules.Kits"/> (HH, SD, KD, HT, CR,
+    /// MT, FT, RD, e.g. "hh.wav" or "01-hihat.wav"); Chinese names also work. A missing or
+    /// unreadable file simply keeps the synthesized voice for that drum.
+    /// Returns how many drums were replaced.
+    /// </summary>
+    public int LoadSamples(string folder)
+    {
+        if (string.IsNullOrWhiteSpace(folder) || !Directory.Exists(folder)) return 0;
+        var loaded = new float[8][];
+        var found = 0;
+        var names = new List<string>();
+        for (var drum = 0; drum < 8; drum++)
+        {
+            var file = FindSampleFile(folder, drum);
+            if (file is null) continue;
+            if (!TryReadWav(file, out var clip, out var rate) || clip.Length == 0) continue;
+            loaded[drum] = clip;
+            found++;
+            names.Add(Path.GetFileName(file));
+            // Remember the original rate so non-44.1 kHz recordings keep their pitch.
+            _sampleGain[drum] = rate / (double)Rate;
+        }
+        _samples = loaded;
+        _sampleVoices = found;
+        _sampleSource = found > 0 ? folder : "";
+        _sampleNames = string.Join(", ", names);
+        return found;
+    }
+
+    private static readonly string[] DefaultNames =
+    {
+        "01-hihat", "02-snare", "03-kick", "04-high-tom", "05-crash", "06-mid-tom", "07-floor-tom", "08-ride"
+    };
+
+    private static string? FindSampleFile(string folder, int drum)
+    {
+        // Short code first (HH, SD...), then numbered English name, then the Chinese drum name.
+        var candidates = new List<string> { KitRules.Kits[drum].Short, DefaultNames[drum], KitRules.Kits[drum].Name };
+        foreach (var name in candidates)
+        {
+            var exact = Path.Combine(folder, name + ".wav");
+            if (File.Exists(exact)) return exact;
+        }
+        // Case-insensitive scan covers "HH.WAV", "03-Kick.wav" and similar edits on any OS.
+        foreach (var name in candidates)
+            foreach (var file in Directory.EnumerateFiles(folder, "*.wav"))
+                if (string.Equals(Path.GetFileNameWithoutExtension(file), name, StringComparison.OrdinalIgnoreCase)) return file;
+        return null;
+    }
+
+    /// <summary>Reads a PCM (8/16/24/32-bit) or 32-bit float WAV file into mono samples in [-1, 1].</summary>
+    private static bool TryReadWav(string path, out float[] samples, out int rate)
+    {
+        samples = Array.Empty<float>();
+        rate = Rate;
+        try
+        {
+            var bytes = File.ReadAllBytes(path);
+            if (bytes.Length < 44 || bytes[0] != 'R' || bytes[1] != 'I' || bytes[2] != 'F' || bytes[3] != 'F' || bytes[8] != 'W' || bytes[9] != 'A' || bytes[10] != 'V' || bytes[11] != 'E') return false;
+            int format = 1, channels = 1, bits = 16, offset = 12, dataOffset = -1, dataLength = 0;
+            while (offset + 8 <= bytes.Length)
+            {
+                var id = System.Text.Encoding.ASCII.GetString(bytes, offset, 4);
+                var size = BitConverter.ToInt32(bytes, offset + 4);
+                var body = offset + 8;
+                if (id == "fmt " && body + 16 <= bytes.Length)
+                {
+                    format = BitConverter.ToInt16(bytes, body);
+                    channels = BitConverter.ToInt16(bytes, body + 2);
+                    rate = BitConverter.ToInt32(bytes, body + 4);
+                    bits = BitConverter.ToInt16(bytes, body + 14);
+                    if (format == 0xFFFE && body + 26 <= bytes.Length) format = BitConverter.ToInt16(bytes, body + 24);
+                }
+                else if (id == "data") { dataOffset = body; dataLength = Math.Min(size, bytes.Length - body); break; }
+                offset = body + size + (size & 1);
+            }
+            if (dataOffset < 0 || channels < 1 || rate < 4000 || rate > 192000 || dataLength <= 0) return false;
+            var bytesPerSample = bits / 8;
+            if (format != 1 && format != 3) return false;
+            if (format == 1 && bytesPerSample != 1 && bytesPerSample != 2 && bytesPerSample != 3 && bytesPerSample != 4) return false;
+            if (format == 3 && bits != 32) return false;
+            var frames = dataLength / (bytesPerSample * channels);
+            if (frames <= 0) return false;
+            // Cap very long files so a misplaced track cannot exhaust memory; 10 s is plenty for a drum hit.
+            frames = Math.Min(frames, rate * 10);
+            samples = new float[frames];
+            for (var f = 0; f < frames; f++)
+            {
+                double sum = 0;
+                for (var c = 0; c < channels; c++)
+                {
+                    var p = dataOffset + (f * channels + c) * bytesPerSample;
+                    double value;
+                    if (format == 3) value = BitConverter.ToSingle(bytes, p);
+                    else if (bytesPerSample == 1) value = (bytes[p] - 128) / 128.0;
+                    else if (bytesPerSample == 2) value = BitConverter.ToInt16(bytes, p) / 32768.0;
+                    else if (bytesPerSample == 3) value = ((bytes[p] | (bytes[p + 1] << 8) | ((sbyte)bytes[p + 2] << 16))) / 8388608.0;
+                    else value = BitConverter.ToInt32(bytes, p) / 2147483648.0;
+                    sum += value;
+                }
+                samples[f] = (float)(sum / channels);
+            }
+            return true;
+        }
+        catch { return false; }
+    }
 
     public DrumSynth(Action<Action> dispatcher) => _dispatcher = dispatcher;
 
@@ -124,7 +284,11 @@ public sealed class DrumSynth : IDisposable
     public void Trigger(int drum, double velocity)
     {
         if (!IsAvailable || IsMuted) return;
-        _queue.Enqueue(new Voice { Drum = Math.Clamp(drum, 0, 7), Velocity = Math.Clamp(velocity, 0.05, 1.0) });
+        var index = Math.Clamp(drum, 0, 7);
+        var v = new Voice { Drum = index, Velocity = Math.Clamp(velocity, 0.05, 1.0) };
+        var clip = _samples[index];
+        if (clip is not null) { v.Clip = clip; v.ClipGain = _sampleGain[index]; v.Duration = clip.Length; }
+        _queue.Enqueue(v);
         Report();
     }
 
@@ -185,6 +349,7 @@ public sealed class DrumSynth : IDisposable
         try
         {
             var frames = Math.Max(1, (int)(Rate * 0.9));
+            if (voice.Clip is not null) frames = Math.Min(voice.Clip.Length, Rate * 10);
             var buffer = new short[frames];
             for (var i = 0; i < frames; i++)
             {
@@ -239,6 +404,15 @@ public sealed class DrumSynth : IDisposable
 
     private static double Sample(Voice v)
     {
+        if (v.Clip is not null)
+        {
+            // Linear interpolation between samples so 44.1/48 kHz recordings play at true pitch.
+            var pos = v.Age * v.ClipGain;
+            var i = (int)pos;
+            if (i >= v.Clip.Length - 1) return v.Clip[v.Clip.Length - 1] * v.Velocity;
+            var frac = pos - i;
+            return (v.Clip[i] + (v.Clip[i + 1] - v.Clip[i]) * frac) * v.Velocity;
+        }
         var t = v.Age / (double)Rate;
         var noise = v.Noise = v.Noise * 0.31 + (Random.Shared.NextDouble() * 2 - 1) * 0.69;
         double s = 0;

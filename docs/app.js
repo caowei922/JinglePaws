@@ -21,6 +21,11 @@
   const autoButton = document.getElementById("auto-demo"), hint = document.getElementById("deck-hint");
   const grooveButtons = [...document.querySelectorAll(".groove-button")];
   const pads = [], held = new Set(), mouseHeld = new Set(), voices = [];
+  // Optional replacement drum hits: drop 01-hihat.wav … 08-ride.wav into site/sounds/ (or the
+  // folder next to index.html) and each file that loads replaces the synthesized voice.
+  const sampleNames = ["01-hihat", "02-snare", "03-kick", "04-high-tom", "05-crash", "06-mid-tom", "07-floor-tom", "08-ride"];
+  const sampleBuffers = new Array(8).fill(null);
+  let sampleMode = true;
   let ctx = null, master = null, noiseBuffer = null, muted = false, auto = false, groove = 0, step = 0, timer = null, nextStep = 0, fallback = null;
   const names = ["HH", "SD", "KD", "HT", "CR", "MT", "FT", "RD"];
   drums.forEach((drum, i) => {
@@ -46,11 +51,30 @@
         noiseBuffer = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
         const data = noiseBuffer.getChannelData(0); for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
       } catch (e) { ctx = null; setStatus("浏览器暂时无法启用声音，请用桌面版体验"); return false; }
+      loadSamples();
     }
     if (ctx.state === "suspended") ctx.resume().catch(() => {});
     return true;
   };
   const setStatus = text => { status.textContent = text; };
+  const sampleButton = document.getElementById("deck-samples");
+  const reportSamples = () => {
+    const n = sampleBuffers.filter(Boolean).length;
+    if (sampleButton && n > 0) { sampleButton.hidden = false; sampleButton.textContent = "♪ 自定义音频"; sampleButton.setAttribute("aria-pressed", "true"); }
+    if (n > 0) setStatus(`鼓组已就绪 · 已启用 ${n} 个自定义音频`);
+  };
+  const loadSamples = () => {
+    sampleNames.forEach((name, i) => {
+      // "sounds/" beside the page (site/sounds, docs/sounds); the plain name covers a flat folder too.
+      const urls = ["sounds/" + name + ".wav", name + ".wav"];
+      const attempt = k => {
+        if (k >= urls.length || sampleBuffers[i] || !ctx) { if (k >= urls.length) reportSamples(); return; }
+        fetch(urls[k]).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status))
+          .then(buf => ctx.decodeAudioData(buf)).then(audio => { sampleBuffers[i] = audio; reportSamples(); }).catch(() => attempt(k + 1));
+      };
+      attempt(0);
+    });
+  };
   const live = () => { if (fallback) { clearTimeout(fallback); fallback = null; } setStatus("鼓组已就绪 · 声音已开启"); };
   const output = gain => {
     if (gain !== null) gain.connect(master);
@@ -69,6 +93,13 @@
   function play(drum, velocity = .83) {
     if (!ensureAudio()) return;
     const t = ctx.currentTime + .003, gain = ctx.createGain(), out = output(gain);
+    const clip = sampleMode ? sampleBuffers[drum] : null;
+    if (clip) {
+      const src = ctx.createBufferSource(), amp = ctx.createGain(); src.buffer = clip; amp.gain.value = velocity; src.connect(amp); amp.connect(gain); src.start(t);
+      if (gain.gain) out(gain, t + clip.duration);
+      if (!auto) { setStatus(`${names[drum]} · 自定义音频`); fallback = setTimeout(() => { if (!auto) setStatus("鼓组已就绪 · 声音已开启"); }, 850); }
+      return;
+    }
     voices.push({ gain, end: t + 1.22 });
     if (voices.length > 24) { const oldest = voices.shift(); oldest.gain.gain.setTargetAtTime(0, ctx.currentTime, .015); oldest.gain.disconnect(); }
     const end = t + [.15, .34, .46, .40, 1.15, .43, .53, .56][drum];
@@ -129,6 +160,15 @@
     if (e.code === "KeyM" || document.getElementById("play").contains(document.activeElement)) e.preventDefault();
     held.add(i); pads[i].classList.add("hit"); if (auto) stopAuto(true); play(i, e.shiftKey ? 1 : .83);
   });
+  // Toggle between custom WAV hits and the built-in synthesized kit (only shown when samples exist).
+  if (sampleButton) {
+    sampleButton.hidden = true;
+    sampleButton.addEventListener("click", () => {
+      sampleMode = !sampleMode; sampleButton.setAttribute("aria-pressed", String(sampleMode));
+      sampleButton.textContent = sampleMode ? "♪ 自定义音频" : "♪ 合成鼓声";
+      setStatus(sampleMode ? "已切换到自定义音频" : "已切换到合成鼓声");
+    });
+  }
   window.addEventListener("keyup", e => { const i = drums.findIndex(d => d.key === e.key.toUpperCase()); if (i >= 0) { held.delete(i); if (!mouseHeld.has(i)) pads[i].classList.remove("hit"); } });
   window.addEventListener("blur", () => { held.clear(); mouseHeld.clear(); pads.forEach(p => p.classList.remove("hit")); });
   document.addEventListener("visibilitychange", () => { if (document.hidden) stopAuto(true); });
@@ -160,5 +200,4 @@
   window.addEventListener("pointerdown", unlock, { once: true });
   window.addEventListener("keydown", unlock, { once: true });
   if (navigator.activation && navigator.userActivation.isActive) live();
-  else fallback = setTimeout(live, 350);
-})();
+  else fallback = setTimeout(live, 350);})();

@@ -15,8 +15,8 @@ if (-not (Test-Path -LiteralPath $release -PathType Container)) { throw '缺少�
 $exe = Join-Path $release 'JinglePaws.exe'
 if (-not (Test-Path -LiteralPath $exe -PathType Leaf)) { throw '未找到单文件程序 JinglePaws.exe。' }
 if (-not (Test-Path -LiteralPath $dist)) { New-Item -ItemType Directory -Path $dist | Out-Null }
-if (Test-Path -LiteralPath $package) { Remove-Item -LiteralPath $package -Force }
 # Include only the portable executable and short notices, never local test artifacts or development config.
+if (-not (Test-Path -LiteralPath (Join-Path $release 'sounds') -PathType Container)) { New-Item -ItemType Directory -Path (Join-Path $release 'sounds') | Out-Null }
 $readme = Join-Path $release 'README.txt'
 @'
 JinglePaws v1.0.0 | Windows x64 portable edition
@@ -26,8 +26,19 @@ Controls: A S D F (left hand) / H J K L (right hand); Shift accents.
 Space auto play, P groove, M sound, K key hints, O pin, F1 help, Esc free play.
 Drag to move. Right-click the taskbar icon to restore or exit.
 The first launch can take a few seconds. Offline synthesized drums, sound on by default.
+Custom sounds: put your WAV files as 01-hihat.wav ... 08-ride.wav in the sounds folder, then restart.
 '@ | Set-Content -LiteralPath $readme -Encoding utf8
-Compress-Archive -LiteralPath $exe, $readme, (Join-Path $root 'LICENSE') -DestinationPath $package -CompressionLevel Optimal
+# Build the zip entry by entry: Compress-Archive would silently drop the empty sounds folder.
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+if (Test-Path -LiteralPath $package) { Remove-Item -LiteralPath $package -Force }
+$zip = [System.IO.Compression.ZipFile]::Open($package, 'Create')
+try {
+    foreach ($item in @($exe, $readme, (Join-Path $root 'LICENSE'))) {
+        [System.IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $item, (Split-Path -Leaf $item), 'Optimal') | Out-Null
+    }
+    $zip.CreateEntry('sounds/') | Out-Null
+}
+finally { $zip.Dispose() }
 $hash = (Get-FileHash -LiteralPath $package -Algorithm SHA256).Hash.ToLowerInvariant()
 Set-Content -LiteralPath "$package.sha256" -Encoding ascii -Value "$hash  JinglePaws-win-x64.zip"
 Get-Item -LiteralPath $package, "$package.sha256", $exe | Select-Object FullName, Length

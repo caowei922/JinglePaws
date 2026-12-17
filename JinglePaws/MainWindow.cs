@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Input;
@@ -93,6 +94,8 @@ public partial class MainWindow : Window
         // Drawing is clipped by the artwork alpha; the panel and key beds are deliberate hit targets.
         FontFamily = new FontFamily("Microsoft YaHei UI, Segoe UI");
         _synth = new DrumSynth(a => Dispatcher.BeginInvoke(a));
+        // A "sounds" folder next to the exe may hold replacement WAV files (01-hihat.wav … 08-ride.wav).
+        _synth.LoadSamples(DrumSynth.DefaultSampleFolder());
         _synth.Changed += OnSoundChanged;
         BuildLayout(out _panel, out _panelMove, out _controls, out _stage, out _soundButton, out _autoButton, out _modeButton,
             out _guideButton, out _pinButton, out _helpButton, out _toastBorder, out _toastText, out _stageStatus);
@@ -102,6 +105,7 @@ public partial class MainWindow : Window
         if (_interactive)
         {
             _synth.Start();
+            // First run: drop the built-in drum voices into a "sounds" folder beside the app as editable WAVs.
             InitTray();
             var area = WinForms.Screen.PrimaryScreen!.WorkingArea;
             Left = Math.Max(area.Left, area.Right - Width - 48); Top = Math.Max(area.Top, area.Bottom - Height - 12);
@@ -358,7 +362,10 @@ public partial class MainWindow : Window
                    "按住鼓件、鼠标点击都可发声。Shift + 按键可重击。\n" +
                    "空格：自动 / 自由演奏    M：静音    K：键位    P：切换鼓谱\n" +
                    "方向键：移动窗口    Esc：返回自由演奏    F1：帮助\n\n" +
-                   "拖动小猫可移动，取消「置顶」可让其他窗口盖住它。\n" + (_synth.IsAvailable ? "八个合成鼓件已就绪，音频完全离线。" : _synth.Status);
+                   "拖动小猫可移动，取消「置顶」可让其他窗口盖住它。\n" +
+                   (_synth.IsAvailable ? (_synth.SampleVoices > 0
+                       ? $"已启用 {_synth.SampleVoices} 个自定义音频（sounds 文件夹），其余为合成鼓声，音频完全离线。"
+                       : "八个合成鼓件已就绪，音频完全离线。") : _synth.Status);
         WinForms.MessageBox.Show(text, "JinglePaws · 演奏帮助", WinForms.MessageBoxButtons.OK, WinForms.MessageBoxIcon.Information);
     }
 
